@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【改成你的名字】的个人网站</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="index.html" class="logo">【你的名字】</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="gallery.html">作品</a></li>
+      <li><a href="notes.html">笔记</a></li>
+      <li><a href="guestbook.html">留言</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- 英雄区：自我介绍 -->
+  <section class="hero">
+    <h1>你好，我是【改成你的名字】</h1>
+    <p class="subtitle">【一句话介绍自己，比如：摄影爱好者 / 记录生活的人】</p>
+    <p class="intro">
+      【这里写一段自我介绍，两三句话即可。比如：喜欢用照片记录平凡日子，也写点随笔。
+      这个网站用来存放我的作品和文字，欢迎逛逛。】
+    </p>
+    <a href="gallery.html" class="btn">看看我的作品</a>
+  </section>
+
+  <div class="container">
+    <!-- 精选作品 -->
+    <h2 class="section-title">精选作品</h2>
+    <div class="photo-grid">
+      <!-- 一张照片一个卡片，复制这一段就能多加 -->
+      <div class="photo-card">
+        <img src="assets/placeholder.svg" alt="作品1">
+        <div class="caption">【作品名称或说明】</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/placeholder.svg" alt="作品2">
+        <div class="caption">【作品名称或说明】</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/placeholder.svg" alt="作品3">
+        <div class="caption">【作品名称或说明】</div>
+      </div>
+    </div>
+
+    <!-- 最近笔记 -->
+    <h2 class="section-title">最近笔记</h2>
+    <div class="note-list">
+      <div class="note-card">
+        <div class="date">2026-12-07</div>
+        <h3>【第一篇笔记标题】</h3>
+        <p>【一两句话简介，点开完整版以后再加】</p>
+      </div>
+      <div class="note-card">
+        <div class="date">2026-12-01</div>
+        <h3>【第二篇笔记标题】</h3>
+        <p>【一两句话简介】</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 【你的名字】 · 用 GitHub Pages 搭建
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
