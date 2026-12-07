@@ -4,7 +4,265 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【改成你的名字】的个人网站</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <style>
+/* ============================================
+   个人网站样式表
+   全站颜色、字体、间距都在这里，改这一个文件即可统一换风格
+   ============================================ */
+
+:root {
+  --bg: #faf8f5;          /* 页面背景色 */
+  --surface: #ffffff;     /* 卡片背景色 */
+  --text: #2b2b2b;        /* 正文颜色 */
+  --text-muted: #777777;  /* 次要文字颜色 */
+  --accent: #8b6f47;      /* 主题点缀色（暖棕），可改成你喜欢的颜色 */
+  --border: #e8e2d9;      /* 边框颜色 */
+  --radius: 12px;         /* 圆角大小 */
+  --max-width: 960px;     /* 内容最大宽度 */
+}
+
+/* 基础重置 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* 顶部导航 */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--accent); }
+
+/* 手机端导航按钮，默认隐藏 */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* 内容容器 */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* 首页英雄区 */
+.hero {
+  text-align: center;
+  padding: 60px 24px 48px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.hero .subtitle {
+  font-size: 20px;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.hero .intro {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 26px;
+  margin: 48px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+
+/* 照片网格 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.photo-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eee;
+}
+
+.photo-card .caption {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* 文章列表 */
+.note-list { display: grid; gap: 16px; }
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.note-card:hover { border-color: var(--accent); }
+
+.note-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.note-card .date {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.note-card p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* 通用页面标题 */
+.page-header {
+  text-align: center;
+  padding: 32px 24px 8px;
+}
+
+.page-header h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+}
+
+/* 页脚 */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+/* 留言板容器 */
+.guestbook {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+/* 按钮 */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.btn:hover { opacity: 0.9; }
+
+/* ============ 手机适配 ============ */
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    padding: 16px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.show { display: flex; }
+  .menu-toggle { display: block; }
+
+  .hero h1 { font-size: 32px; }
+  .hero .subtitle { font-size: 17px; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .container { padding: 32px 16px; }
+}
+
+@media (max-width: 480px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -39,15 +297,15 @@
     <div class="photo-grid">
       <!-- 一张照片一个卡片，复制这一段就能多加 -->
       <div class="photo-card">
-        <img src="assets/placeholder.svg" alt="作品1">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8e2d9'/%3E%3Ctext x='200' y='150' font-family='sans-serif' font-size='18' fill='%238b6f47' text-anchor='middle'%3E这里放你的照片%3C/text%3E%3C/svg%3E" alt="作品1">
         <div class="caption">【作品名称或说明】</div>
       </div>
       <div class="photo-card">
-        <img src="assets/placeholder.svg" alt="作品2">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8e2d9'/%3E%3Ctext x='200' y='150' font-family='sans-serif' font-size='18' fill='%238b6f47' text-anchor='middle'%3E这里放你的照片%3C/text%3E%3C/svg%3E" alt="作品2">
         <div class="caption">【作品名称或说明】</div>
       </div>
       <div class="photo-card">
-        <img src="assets/placeholder.svg" alt="作品3">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8e2d9'/%3E%3Ctext x='200' y='150' font-family='sans-serif' font-size='18' fill='%238b6f47' text-anchor='middle'%3E这里放你的照片%3C/text%3E%3C/svg%3E" alt="作品3">
         <div class="caption">【作品名称或说明】</div>
       </div>
     </div>
@@ -73,6 +331,24 @@
   © 2026 【你的名字】 · 用 GitHub Pages 搭建
 </footer>
 
-<script src="assets/script.js"></script>
+<script>
+// 手机端菜单开关：点击 ☰ 展开或收起导航
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', function () {
+    navLinks.classList.toggle('show');
+  });
+
+  // 点了一个链接后自动收起菜单
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('show');
+    });
+  });
+}
+
+</script>
 </body>
 </html>
